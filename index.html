@@ -474,6 +474,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 .phbx .acgrid+.acgrid{border-top:1.5px solid #d0d9e6;padding-top:16px}html[data-theme="dark"] .phbx .acgrid+.acgrid{border-top-color:#33415a}   /* V5.64 linka mezi vozidly a zaměstnanci */
 .sbox{border:1.5px solid #a9b9d0;border-radius:12px;padding:12px 13px;margin:0 0 16px}.sbh{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.snow{font-size:15px;margin-bottom:10px}html[data-theme="dark"] .sbox{border-color:#45577a}   /* V5.74 přezutí v Pneumatikách */
 .srow{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.srow span{color:var(--muted)}.srow b{font-weight:600;text-align:right}.srow .sna{color:var(--muted);font-weight:500}   /* V5.76 stav přezutí */
+#pList .acgrid{grid-auto-rows:1fr}   /* V5.78 Kontakty: všechny dlaždice v sekci stejně vysoké */
 </style>
 </head>
 <body>
@@ -780,7 +781,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.77';
+const APP_VER = '5.78';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
