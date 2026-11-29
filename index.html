@@ -38,7 +38,7 @@ body>.wrap{position:relative;z-index:1}
 .top .sub{font-size:13px;opacity:.9;margin-top:2px}
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tbtns{display:flex;gap:8px;align-items:center}
-#refBtn,#newBtn{padding:7px 9px;line-height:0}
+#refBtn,#newBtn,#setBtn{padding:7px 9px;line-height:0}   /* V5.87 Nastavení v hlavičce */
 #refBtn.spin svg{animation:rs .8s linear infinite}
 @keyframes rs{to{transform:rotate(360deg)}}
 .top button:active{transform:scale(.94)}
@@ -489,7 +489,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 <div class="top" id="topBar">
   <div class="row">
     <div class="brand"><img class="logo" src="icon-192.png" alt="Dopravaplus"><div><h1 id="topTitle">Dopravaplus</h1><div class="sub" id="topSub">řidiči a závozníci</div></div></div>
-    <div class="tbtns"><button id="refBtn" class="hidden" onclick="refreshAll()" aria-label="Aktualizovat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button><button id="newBtn" class="hidden" onclick="newEntry()" aria-label="Nový zápis" title="Nový zápis – vymazat formulář"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="backBtn" class="hidden" onclick="goHome()">‹ Zpět</button><button id="logoutBtn" class="hidden" onclick="logout()">Odhlásit</button></div>
+    <div class="tbtns"><button id="refBtn" class="hidden" onclick="refreshAll()" aria-label="Aktualizovat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button><button id="newBtn" class="hidden" onclick="newEntry()" aria-label="Nový zápis" title="Nový zápis – vymazat formulář"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="backBtn" class="hidden" onclick="goHome()">‹ Zpět</button><button id="logoutBtn" class="hidden" onclick="logout()">Odhlásit</button><button id="setBtn" class="hidden" onclick="openView('set')" aria-label="Nastavení"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   </div>
 </div>
 
@@ -523,7 +523,6 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
       <button class="tile" onclick="openView('wash')"><span class="ic c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.5h-7a2 2 0 0 0-1.9 1.3z"/><path d="M4 17v2.5h2.5V17M17.5 17v2.5H20V17"/><path d="M8 3.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0C8.8 5.1 8 4.4 8 3.5zM12 2.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0c0-.8-.8-1.5-.8-2.4zM16 3.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0c0-.8-.8-1.5-.8-2.4z"/></svg></span><span><div class="tt">Mytí vozidla</div><div class="ts">Druh mytí a platba</div></span><span class="ar">›</span></button>
       <button class="tile" onclick="openView('phb')"><span class="ic t"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><div class="tt">Kontakty</div><div class="ts">Vedení, pobočky a vozidla</div></span><span class="ar">›</span></button>
       <button class="tile" onclick="openView('acc')"><span class="ic r"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6" fill="#fff"/></svg></span><span><div class="tt">Nehoda</div><div class="ts">Postup, telefony a nahlášení</div></span><span class="ar">›</span></button>
-      <button class="tile" onclick="openView('set')"><span class="ic s"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span><div class="tt">Nastavení</div><div class="ts">Vzhled, účet a aplikace</div></span><span class="ar">›</span></button>
     </div>
   </div>
 
@@ -830,7 +829,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.86';
+const APP_VER = '5.87';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
@@ -1147,7 +1146,7 @@ async function init(){
 }
 async function showLogin(){
   $('loginCard').classList.remove('hidden');
-  VIEWS_ALL.concat(['logoutBtn','backBtn','refBtn']).forEach(id => $(id).classList.add('hidden'));
+  VIEWS_ALL.concat(['logoutBtn','backBtn','refBtn','setBtn']).forEach(id => $(id).classList.add('hidden'));
   $('topTitle').textContent = 'Dopravaplus';
   $('topSub').textContent = 'řidiči a závozníci';
   if($('lName').options.length <= 1) busy(true, 'Načítám…');   // V3.85
@@ -1217,6 +1216,7 @@ function showView(v){
   document.body.classList.toggle('home', v === 'home');
   VIEWS_ALL.forEach(id => $(id).classList.toggle('hidden', VIEWS[v].indexOf(id) < 0));
   $('logoutBtn').classList.add('hidden');   // V5.85: Odhlásit je v Nastavení
+  $('setBtn').classList.toggle('hidden', v !== 'home');   // V5.87: Nastavení jako ozubené kolo v hlavičce úvodu (8. dlaždice se nevešla)
   $('backBtn').classList.toggle('hidden', v === 'home');
   $('refBtn').classList.remove('hidden');
   $('newBtn').classList.toggle('hidden', ['att','check','fuel','tyre','wash','acc'].indexOf(v) < 0);   // V4.07: křížek = nový zápis
