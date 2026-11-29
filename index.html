@@ -8,7 +8,8 @@
 (function(){ var p = 'auto'; try{ p = localStorage.getItem('m_theme') || 'auto'; }catch(e){}
   var d = p === 'dark' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
-  var m = document.getElementById('themeMeta'); if(m) m.setAttribute('content', d ? '#13305e' : '#1769e0'); })();</script>
+  var m = document.getElementById('themeMeta'); if(m) m.setAttribute('content', d ? '#13305e' : '#1769e0');
+  try{ if(localStorage.getItem('m_fs') === 'big') document.documentElement.setAttribute('data-fs', 'big'); }catch(e){} })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- V3.50: bez apple-mobile-web-app-status-bar-style – iOS 26.1+ u „black-translucent“ kreslí přes horní okraj vlastní mlhavý přechod; bez něj má stavový řádek plnou barvu (theme-color / pozadí stránky = modrá) -->
@@ -261,7 +262,10 @@ html[data-theme="dark"] .fg>div{background:#1b2638}
 .tile .tt{font-size:17px;font-weight:800}
 .tile .ts{font-size:13px;color:var(--muted);margin-top:2px}
 .tile .ar{margin-left:auto;color:#98a2b3;font-size:22px}
-.ic.b{background:#1769e0}.ic.g{background:#079455}.ic.a{background:#f79009}.ic.p{background:#7a5af8}.ic.c{background:#0ba5ec}   /* V4.85 mytí */.ic.r{background:#d92d20}   /* V4.93 nehoda */.ic.t{background:#0b7a6e}   /* V5.53 kontakty */
+.ic.b{background:#1769e0}.ic.g{background:#079455}.ic.a{background:#f79009}.ic.p{background:#7a5af8}.ic.c{background:#0ba5ec}   /* V4.85 mytí */.ic.r{background:#d92d20}   /* V4.93 nehoda */.ic.t{background:#0b7a6e}   /* V5.53 kontakty */.ic.s{background:#667085}   /* V5.85 nastavení */
+.setl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}.ftype.f3{grid-template-columns:1fr 1fr 1fr}.ftype.f3 button{font-size:14px;padding:10px 4px}
+.gdpr p{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--text)}.gdpr p:last-child{margin-bottom:0}.gdpr b{font-weight:700}
+html[data-fs="big"] .wrap,html[data-fs="big"] #ask>div{zoom:1.12}   /* V5.85 větší písmo */
 /* V4.93 nehoda */
 .acst{list-style:none;counter-reset:st;margin:0 0 12px;padding:0}
 .acst li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line)}
@@ -519,8 +523,8 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
       <button class="tile" onclick="openView('wash')"><span class="ic c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.5h-7a2 2 0 0 0-1.9 1.3z"/><path d="M4 17v2.5h2.5V17M17.5 17v2.5H20V17"/><path d="M8 3.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0C8.8 5.1 8 4.4 8 3.5zM12 2.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0c0-.8-.8-1.5-.8-2.4zM16 3.5c0 .9-.8 1.6-.8 2.4a.8.8 0 0 0 1.6 0c0-.8-.8-1.5-.8-2.4z"/></svg></span><span><div class="tt">Mytí vozidla</div><div class="ts">Druh mytí a platba</div></span><span class="ar">›</span></button>
       <button class="tile" onclick="openView('phb')"><span class="ic t"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><div class="tt">Kontakty</div><div class="ts">Vedení, pobočky a vozidla</div></span><span class="ar">›</span></button>
       <button class="tile" onclick="openView('acc')"><span class="ic r"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6" fill="#fff"/></svg></span><span><div class="tt">Nehoda</div><div class="ts">Postup, telefony a nahlášení</div></span><span class="ar">›</span></button>
+      <button class="tile" onclick="openView('set')"><span class="ic s"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span><div class="tt">Nastavení</div><div class="ts">Vzhled, účet a aplikace</div></span><span class="ar">›</span></button>
     </div>
-    <div class="themebox"><div class="tl">Vzhled</div><div class="ftype"><button type="button" id="thAuto" onclick="setTheme('auto')">Automaticky</button><button type="button" id="thLight" onclick="setTheme('light')">Světlý</button><button type="button" id="thDark" onclick="setTheme('dark')">Tmavý</button></div></div>
   </div>
 
   <!-- V3.0 Kontrola vozidla -->
@@ -639,6 +643,48 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
     <div id="pMsg" class="msg"></div>
     <div class="f"><label for="pSearch">Hledat</label><input id="pSearch" type="search" autocomplete="off" oninput="renderPhb()"></div>
     <div id="pList"></div>
+  </div>
+
+  <!-- V5.85 Nastavení: vzhled, účet, aplikace, ochrana osobních údajů -->
+  <div id="setCard" class="card hidden">
+    <div id="setMsg" class="msg"></div>
+    <div class="grp sec"><div class="gh">Vzhled</div>
+      <div class="secbox">
+        <div class="setl">Barevný režim</div>
+        <div class="ftype f3"><button type="button" id="thAuto" onclick="setTheme('auto')">Automaticky</button><button type="button" id="thLight" onclick="setTheme('light')">Světlý</button><button type="button" id="thDark" onclick="setTheme('dark')">Tmavý</button></div>
+        <div class="setl">Velikost písma</div>
+        <div class="ftype" style="margin-bottom:0"><button type="button" id="fsN" onclick="setFs('')">Normální</button><button type="button" id="fsB" onclick="setFs('big')">Větší</button></div>
+      </div>
+    </div>
+    <div class="grp sec"><div class="gh">Účet</div>
+      <div class="secbox">
+        <div class="srow"><span>Přihlášen(a)</span><b id="stName"></b></div>
+        <div class="srow"><span>Pobočka</span><b id="stBranch"></b></div>
+        <div class="srow"><span>Přihlášení platí do</span><b id="stExp"></b></div>
+        <button class="btn sec" style="margin-top:12px" onclick="logout()">Odhlásit</button>
+      </div>
+    </div>
+    <div class="grp sec"><div class="gh">Aplikace</div>
+      <div class="secbox">
+        <div class="srow"><span>Verze</span><b class="appVer"></b></div>
+        <div class="srow"><span>Data načtena</span><b id="stSync"></b></div>
+        <div id="stOb" class="hidden"><div class="srow"><span>Neodeslané zápisy v telefonu</span><b id="stObN"></b></div>
+          <button class="btn" style="margin-top:10px" onclick="setFlush()">Odeslat teď</button></div>
+        <button class="btn sec" style="margin-top:12px" onclick="setUpd()">Zkontrolovat aktualizaci</button>
+        <button class="btn sec" style="margin-top:10px" onclick="setFix()">Opravit aplikaci</button>
+        <div class="hint hc">Když něco nefunguje, Opravit aplikaci ji načte znovu i s daty. Přihlášení a neodeslané zápisy zůstanou.</div>
+      </div>
+    </div>
+    <div class="grp sec"><div class="gh">Ochrana osobních údajů</div>
+      <div class="secbox gdpr">
+        <p>Aplikaci používá zaměstnavatel Dopravaplus s.r.o. k evidenci docházky a provozu vozidel.</p>
+        <p><b>Co se ukládá:</b> vaše jméno, zapsaná docházka a dovolená, kontroly vozidel, tankování, tlak pneumatik, přezutí a mytí včetně fotek, které pořídíte. Poloha telefonu se uloží jen při nahlášení nehody, jinak se nesleduje.</p>
+        <p><b>Kdo to vidí:</b> dispečink a vedení firmy. Kolegové v Kontaktech vidí jen jméno a funkci, číslo se nezobrazuje. Soukromé číslo je v Kontaktech jen s vaším souhlasem.</p>
+        <p><b>Co v aplikaci není:</b> mzdy, sazby ani jiné finanční údaje.</p>
+        <p><b>V telefonu</b> zůstává jen přihlášení, nastavení a zápisy čekající na signál. Odhlášením se kontakty z telefonu smažou.</p>
+        <p>S dotazy se obraťte na vedení firmy.</p>
+      </div>
+    </div>
   </div>
 
   <!-- V4.93: Nehoda -->
@@ -784,7 +830,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.84';
+const APP_VER = '5.86';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
@@ -991,6 +1037,40 @@ function applyTheme(){
   [['thAuto','auto'],['thLight','light'],['thDark','dark']].forEach(([id, v]) => { const b = $(id); if(b) b.classList.toggle('on', p === v); });
 }
 function setTheme(p){ store.set('m_theme', p); applyTheme(); }
+/* V5.85: Nastavení – velikost písma (jen v tomto telefonu), účet, aplikace */
+function setFs(v){ if(v) store.set('m_fs', v); else store.del('m_fs'); applyFs(); }
+function applyFs(){ const big = store.get('m_fs') === 'big'; if(big) document.documentElement.setAttribute('data-fs', 'big'); else document.documentElement.removeAttribute('data-fs');
+  const a = $('fsN'), b = $('fsB'); if(a) a.classList.toggle('on', !big); if(b) b.classList.toggle('on', big); }
+document.addEventListener('DOMContentLoaded', applyFs);
+function dmy(iso){ const p = String(iso || '').split('-').map(Number); return p.length === 3 && p[0] ? `${p[2]}.${p[1]}.${p[0]}` : ''; }
+function renderSet(){
+  applyTheme(); applyFs();
+  $('stName').textContent = S.name || '';
+  $('stBranch').textContent = store.get('m_branch') || 'nezadána';
+  $('stExp').textContent = dmy(store.get('m_exp')) || 'nezjištěno';
+  const t = Number(store.get('m_sync')) || 0, d = new Date(t);
+  $('stSync').textContent = t ? `${d.getDate()}.${d.getMonth() + 1}. ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}` : 'zatím ne';
+  const n = outbox().filter(x => x.name === S.name).length;
+  $('stOb').classList.toggle('hidden', !n); $('stObN').textContent = String(n);
+}
+async function setFlush(){ busy(true, 'Odesílám…'); try{ await flushOutbox(); }catch(e){} finally{ busy(false); }
+  const n = outbox().filter(x => x.name === S.name).length; renderSet();
+  msg('setMsg', n ? 'wait' : 'ok', n ? 'Zápisy se nepodařilo odeslat, zkuste to při lepším signálu.' : 'Uložené zápisy odeslány.'); window.scrollTo({ top:0, behavior:'smooth' }); }
+async function setUpd(){
+  busy(true, 'Kontroluji…');
+  try{ const r = await fetch('./?nocache=' + Date.now(), { cache:'no-store' }), m = (await r.text()).match(/const APP_VER = '([^']+)'/);
+    if(m && m[1] !== APP_VER){ location.replace('./?v=' + encodeURIComponent(m[1])); return; }
+    msg('setMsg', 'ok', `Máte nejnovější verzi ${APP_VER}.`); }
+  catch(e){ msg('setMsg', 'err', 'Bez signálu – aktualizaci teď nejde zkontrolovat.'); }
+  finally{ busy(false); window.scrollTo({ top:0, behavior:'smooth' }); }
+}
+async function setFix(){
+  if(!(await ask('Načíst aplikaci znovu? Přihlášení a neodeslané zápisy zůstanou.', 'Načíst znovu', true))) return;
+  ['m_vdata', 'm_phb', 'm_sync'].forEach(k => store.del(k));   // jen uložená data ze serveru, ne přihlášení ani neodeslané zápisy
+  busy(true, 'Načítám znovu…');
+  try{ await fetch('./?nocache=' + Date.now(), { cache:'reload' }); }catch(e){}
+  location.replace('./?r=' + Date.now());
+}
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); }catch(e){}
 document.addEventListener('DOMContentLoaded', applyTheme);
 /* V4.11: stav tachometru ve tvaru 560 000 – při psaní se doplní mezery, odesílá se jen číslo */
@@ -1105,7 +1185,7 @@ async function logout(){
   const pend = outbox().filter(x => x.name === S.name).length;   // V3.63: neodeslaná tankování by po odhlášení zůstala viset
   if(pend && !(await ask(`V telefonu ${pend === 1 ? 'je 1 neodeslaný zápis' : 'jsou neodeslané zápisy (' + pend + ')'}. ${pend === 1 ? 'Odešle' : 'Odešlou'} se, až se znovu přihlásíte a bude signál. Opravdu se odhlásit?`, 'Odhlásit', true))) return;
   try{ await call('mLogout', { token:S.token }); }catch(e){}
-  store.del('m_token'); store.del('m_phb'); S.token = ''; S.entries = []; V.data = null; M.data = null; M.month = ''; P.data = null;   // V5.53: kontakty z telefonu pryč
+  store.del('m_token'); store.del('m_phb'); store.del('m_exp'); store.del('m_branch'); S.token = ''; S.entries = []; V.data = null; M.data = null; M.month = ''; P.data = null;   // V5.53: kontakty z telefonu pryč
   showLogin();
 }
 // V5.13: Enter v PIN odešle formulář sám (loginForm)
@@ -1128,15 +1208,15 @@ function homeRemind(){
   el.innerHTML = parts.join(''); el.classList.toggle('hidden', !parts.length);
 }
 /* V3.0: obrazovky – úvod (dlaždice), docházka, kontrola vozidla, tankování */
-const VIEWS = { home:['homeCard'], att:['formCard','listCard','monthCard'], check:['checkCard','vehListCard'], fuel:['fuelCard','vehListCard'], tyre:['tyreCard','vehListCard'], wash:['washCard','vehListCard'], acc:['accCard'], phb:['phbCard'] };
-const VIEWS_ALL = ['homeCard','formCard','listCard','monthCard','checkCard','fuelCard','tyreCard','washCard','accCard','phbCard','vehListCard'];
-const TITLES = { home:'Dopravaplus', att:'Docházka', check:'Kontrola vozidla', fuel:'Tankování', tyre:'Pneumatiky', wash:'Mytí vozidla', acc:'Nehoda', phb:'Kontakty' };
+const VIEWS = { home:['homeCard'], att:['formCard','listCard','monthCard'], check:['checkCard','vehListCard'], fuel:['fuelCard','vehListCard'], tyre:['tyreCard','vehListCard'], wash:['washCard','vehListCard'], acc:['accCard'], phb:['phbCard'], set:['setCard'] };
+const VIEWS_ALL = ['homeCard','formCard','listCard','monthCard','checkCard','fuelCard','tyreCard','washCard','accCard','phbCard','setCard','vehListCard'];
+const TITLES = { home:'Dopravaplus', att:'Docházka', check:'Kontrola vozidla', fuel:'Tankování', tyre:'Pneumatiky', wash:'Mytí vozidla', acc:'Nehoda', phb:'Kontakty', set:'Nastavení' };
 function showView(v){
   if(TOAST_KEEP){ clearTimeout(TOAST_T); $('topBar').classList.remove('note'); $('topBar').onclick = null; TOAST_KEEP = null; }   // V5.26: potvrzení v hlavičce končí změnou obrazovky
   S.view = v;
   document.body.classList.toggle('home', v === 'home');
   VIEWS_ALL.forEach(id => $(id).classList.toggle('hidden', VIEWS[v].indexOf(id) < 0));
-  $('logoutBtn').classList.toggle('hidden', v !== 'home');
+  $('logoutBtn').classList.add('hidden');   // V5.85: Odhlásit je v Nastavení
   $('backBtn').classList.toggle('hidden', v === 'home');
   $('refBtn').classList.remove('hidden');
   $('newBtn').classList.toggle('hidden', ['att','check','fuel','tyre','wash','acc'].indexOf(v) < 0);   // V4.07: křížek = nový zápis
@@ -1159,6 +1239,7 @@ async function openView(v){
   V.listOpen = false;
   if(v === 'att'){ loadMonth(M.month); return; }
   if(v === 'phb'){ $('pSearch').value = ''; loadPhb(); return; }   // V5.53
+  if(v === 'set'){ renderSet(); return; }   // V5.85
   if(!V.data){ try{ V.data = JSON.parse(store.get('m_vdata') || 'null'); }catch(e){} }   // V3.62: uložená data – formulář jde vyplnit i bez signálu
   if(!V.data){
     busy(true, 'Načítám vozidla…');
@@ -1240,6 +1321,8 @@ window.addEventListener('pageshow', e => { if(e.persisted) homeOnOpen(); });
 async function loadEntries(){
   const r = await call('mMyEntries', { token:S.token });
   S.name = r.name; S.today = r.today; S.entries = r.entries || []; store.set('m_sname', r.name);
+  if('branch' in r) store.set('m_branch', r.branch || ''); if(r.exp) store.set('m_exp', r.exp); store.set('m_sync', String(Date.now()));   // V5.85 pro Nastavení
+  if(S.view === 'set') renderSet();
   S.remind = r.remind || ''; S.resolved = r.resolved || '';   // V3.72: 1.–5. den – výkaz za minulý měsíc ještě nepotvrzen
   S.missing = r.missing || ''; if(r.minDate) S.minDate = r.minDate;   // V3.74: nezapsaný včerejšek / poslední pracovní den
   if(S.view === 'home') homeRemind();
