@@ -263,6 +263,22 @@ html[data-theme="dark"] .fg>div{background:#1b2638}
 .tile .ts{font-size:13px;color:var(--muted);margin-top:2px}
 .tile .ar{margin-left:auto;color:#98a2b3;font-size:22px}
 .ic.b{background:#1769e0}.ic.g{background:#079455}.ic.a{background:#f79009}.ic.p{background:#7a5af8}.ic.c{background:#0ba5ec}   /* V4.85 mytí */.ic.r{background:#d92d20}   /* V4.93 nehoda */.ic.t{background:#0b7a6e}   /* V5.53 kontakty */.ic.s{background:#667085}   /* V5.85 nastavení */
+.hsheet{position:fixed;inset:0;background:rgba(16,24,40,.35);z-index:45;display:flex;align-items:flex-end;justify-content:center}
+.hbox{background:var(--card);width:min(560px,100%);max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.hhd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}.hhd b{font-size:18px;font-weight:800}
+.hx{width:auto;padding:8px 14px;font-size:15px}
+.hbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px 18px;font-size:15.5px;line-height:1.45;color:var(--text)}
+.hbody h3{font-size:15px;font-weight:800;margin:14px 0 4px;color:var(--blue)}.hbody h3:first-child{margin-top:0}
+.hbody p{margin:0 0 8px}.hbody ul{margin:0 0 8px;padding-left:20px}.hbody li{margin-bottom:4px}.hbody b{font-weight:700}
+.hlist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}.hlist .btn{padding:11px 6px;font-size:15px}
+.hrow{display:flex;justify-content:flex-end;margin:-6px -4px 6px}   /* V5.88: nápověda v pravém horním rohu dlaždice (v hlavičce by se nevešel název) */
+.hpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:5px 11px 5px 6px;font:inherit;font-size:13.5px;font-weight:700}
+.hpill span{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:900}
+html[data-theme="dark"] .hpill{border-color:#33415a;color:#8fb5ff}
+.wbox{border-radius:18px;margin:auto 16px;max-height:80vh;padding:22px 18px 18px}.wbox .hbody{padding:0;text-align:center;font-size:16px}
+.wbox .hbody .wt{font-size:20px;font-weight:800;margin:6px 0 10px}.wic{width:60px;height:60px;border-radius:16px;background:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto}.wic .wlogo{width:60px;height:60px;border-radius:16px;display:block;background:#fff}.wic:has(.wlogo){background:transparent}
+.wdots{display:flex;justify-content:center;gap:7px;margin:16px 0}.wdots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.wdots span.on{background:var(--blue)}
+#welc{align-items:center}
 .setl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}.ftype.f3{grid-template-columns:1fr 1fr 1fr}.ftype.f3 button{font-size:14px;padding:10px 4px}
 .gdpr p{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:var(--text)}.gdpr p:last-child{margin-bottom:0}.gdpr b{font-weight:700}
 html[data-fs="big"] .wrap,html[data-fs="big"] #ask>div{zoom:1.12}   /* V5.85 větší písmo */
@@ -528,6 +544,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V3.0 Kontrola vozidla -->
   <div id="checkCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('check')"><span>?</span>Nápověda</button></div>
     <div id="checkMsg" class="msg"></div>
     <!-- V3.21: vozidlo jako první oddíl · V4.85: bez stavu tachometru (km jen u tankování) -->
     <div class="grp sec" style="margin-top:4px !important"><div class="gh">Základní údaje</div><div class="gs mut">povinné</div>
@@ -561,6 +578,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V3.0 Tankování -->
   <div id="fuelCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('fuel')"><span>?</span>Nápověda</button></div>
     <div id="fuelMsg" class="msg"></div>
     <div class="f"><label for="tVeh">Vozidlo</label><select id="tVeh" onchange="kmHint('t');readyFuel()"></select><div id="tTerms"></div></div>
     <div class="f"><label for="tDate">Datum tankování</label><input id="tDate" type="date" onchange="readyFuel()"></div>
@@ -582,6 +600,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V4.01: Tlak pneumatik -->
   <div id="tyreCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('tyre')"><span>?</span>Nápověda</button></div>
     <div id="yMsg" class="msg"></div>
     <div class="f"><label for="yVeh">Vozidlo</label><select id="yVeh" onchange="kmHint('y');tyreVeh();readyTyre()"></select><div id="yTerms"></div></div>
     <!-- V5.74: stav přezutí ke stejnému vozidlu (jedna roletka vozidla pro tlak i přezutí) -->
@@ -624,6 +643,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V4.85: Mytí vozidla -->
   <div id="washCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('wash')"><span>?</span>Nápověda</button></div>
     <div id="wMsg" class="msg"></div>
     <div class="f"><label for="wVeh">Vozidlo</label><select id="wVeh" onchange="kmHint('w');readyWash()"></select><div id="wTerms"></div></div>
     <div class="f"><label for="wDate">Datum mytí</label><input id="wDate" type="date" onchange="readyWash()"></div>
@@ -639,6 +659,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V5.53: Kontakty (telefonní seznam) -->
   <div id="phbCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('phb')"><span>?</span>Nápověda</button></div>
     <div id="pMsg" class="msg"></div>
     <div class="f"><label for="pSearch">Hledat</label><input id="pSearch" type="search" autocomplete="off" oninput="renderPhb()"></div>
     <div id="pList"></div>
@@ -674,6 +695,19 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
         <div class="hint hc">Když něco nefunguje, Opravit aplikaci ji načte znovu i s daty. Přihlášení a neodeslané zápisy zůstanou.</div>
       </div>
     </div>
+    <div class="grp sec"><div class="gh">Pomoc</div>
+      <div class="secbox">
+        <button class="btn sec" onclick="helpOpen('gen')">Jak aplikace funguje</button>
+        <div class="setl" style="margin-top:14px">Nápověda k dlaždicím</div>
+        <div class="hlist">
+          <button class="btn sec" onclick="helpOpen('att')">Docházka</button><button class="btn sec" onclick="helpOpen('check')">Kontrola vozidla</button>
+          <button class="btn sec" onclick="helpOpen('fuel')">Tankování</button><button class="btn sec" onclick="helpOpen('tyre')">Pneumatiky</button>
+          <button class="btn sec" onclick="helpOpen('wash')">Mytí vozidla</button><button class="btn sec" onclick="helpOpen('phb')">Kontakty</button>
+          <button class="btn sec" onclick="helpOpen('acc')">Nehoda</button>
+        </div>
+        <button class="btn sec" style="margin-top:14px" onclick="welcStart()">Zobrazit přivítání</button>
+      </div>
+    </div>
     <div class="grp sec"><div class="gh">Ochrana osobních údajů</div>
       <div class="secbox gdpr">
         <p>Aplikaci používá zaměstnavatel Dopravaplus s.r.o. k evidenci docházky a provozu vozidel.</p>
@@ -688,6 +722,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- V4.93: Nehoda -->
   <div id="accCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('acc')"><span>?</span>Nápověda</button></div>
     <div id="aMsg" class="msg"></div>
     <div class="acsec">Tísňová volání</div>
     <div class="acgrid">
@@ -775,6 +810,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
   <!-- Zápis dne -->
   <div id="formCard" class="card hidden">
+    <div class="hrow"><button type="button" class="hpill" onclick="helpOpen('att')"><span>?</span>Nápověda</button></div>
     <h2 id="formTitle" class="sech">Zapsat docházku</h2>
     <div id="formMsg" class="msg"></div>
     <div class="ftype" id="fType"><button type="button" id="fTypeP" class="on" onclick="setType('P')">Práce</button><button type="button" id="fTypeD" onclick="setType('D')">Dovolená</button></div>
@@ -823,13 +859,16 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
 <div id="upd" class="upd hidden"><div></div></div>
 <div id="busy" class="busy hidden"><div class="bbox"><span class="spn"></span><span id="busyText">Načítám…</span></div></div>
+<!-- V5.88 nápověda (list přes celou obrazovku) a přivítání -->
+<div id="help" class="hsheet hidden" onclick="if(event.target===this)helpClose()"><div class="hbox"><div class="hhd"><b id="helpTitle"></b><button type="button" class="btn sec hx" onclick="helpClose()">Zavřít</button></div><div id="helpBody" class="hbody"></div></div></div>
+<div id="welc" class="hsheet hidden"><div class="hbox wbox"><div id="welcBody" class="hbody"></div><div class="wdots" id="welcDots"></div><div class="grid2"><button type="button" class="btn sec" id="welcSkip" onclick="welcEnd()">Přeskočit</button><button type="button" class="btn" id="welcNext" onclick="welcNext()">Další</button></div></div></div>
 <div id="ask" class="busy hidden"><div style="width:min(340px,90vw)"><div id="askText" style="margin-bottom:14px;font-weight:700;text-align:center"></div><div id="askSub" class="hidden"></div>
   <div class="grid2"><button class="btn sec" id="askNo">Zpět</button><button class="btn" id="askOk" style="background:#b42318">OK</button></div></div></div>
 
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.87';
+const APP_VER = '5.88';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
@@ -1036,6 +1075,67 @@ function applyTheme(){
   [['thAuto','auto'],['thLight','light'],['thDark','dark']].forEach(([id, v]) => { const b = $(id); if(b) b.classList.toggle('on', p === v); });
 }
 function setTheme(p){ store.set('m_theme', p); applyTheme(); }
+/* V5.88: nápověda – texty schválené 29.11.2026 (dokument „Nápověda mobilní aplikace Dopravaplus“) */
+const H = (k, j, po, poz) => `<h3>Kdy</h3><p>${k}</p><h3>Jak</h3><p>${j}</p>` + (po ? `<h3>Co se stane potom</h3><p>${po}</p>` : '') + (poz ? `<h3>Pozor</h3>${poz}` : '');
+const UL = a => '<ul>' + a.map(x => `<li>${x}</li>`).join('') + '</ul>';
+const HELP = {
+  att:['Docházka', H('Nejlépe hned po skončení směny.',
+    'U práce vyberte den, začátek a konec směny a pauzu. U dovolené vyberte první a poslední den. Klepněte na Odeslat dispečinku.',
+    'Dispečink zápis schválí. Dokud nemá za ten den zapsanou směnu, můžete zápis upravit nebo smazat. V Pracovním výkazu vidíte celý měsíc. Začátkem dalšího měsíce výkaz potvrdíte, nebo napíšete připomínku.',
+    UL(['Dnešní směnu zapíšete až po jejím skončení.', 'Směnu přes půlnoc zapište ráno pod včerejším datem.', 'Zpětně lze zapisovat nejvýš 31 dní.',
+        'Při práci delší než 6 hodin máte nárok na pauzu aspoň 30 minut.', 'Za státní svátek a víkend se dovolená nečerpá.',
+        'Když už má dispečink za den zapsanou směnu, zápis nejde upravit ani smazat. Při chybě volejte dispečink.']))],
+  check:['Kontrola vozidla', H('Na začátku každé směny, před odjezdem.',
+    'Vyberte vozidlo a označte jen to, co není v pořádku. U závady krátce napište, co přesně. Nakonec zvolte, jestli je vozidlo způsobilé k provozu.',
+    'Dispečink a garážmistr vidí závady hned. Když vozidlo není způsobilé, dostanou e-mail. Vyřešení závady uvidíte v Moje poslední kontroly.',
+    UL(['U karoserie a skel přiložte fotku.', 'U závady, která může ohrozit bezpečnost, se aplikace zeptá, jestli vozidlo opravdu může jet.',
+        'S nezpůsobilým vozidlem nevyjíždějte a volejte dispečink.']))],
+  fuel:['Tankování', H('Po každém tankování, ještě u pumpy.',
+    'Vyberte vozidlo, opište stav tachometru, zadejte litry nafty, případně AdBlue, a způsob platby. Při platbě soukromou kartou nebo hotově zadejte částku a vyfoťte účtenku.',
+    'Dispečink zápis zkontroluje a zapíše do karty vozidla. Platbu ze svého vám proplatí, stav uvidíte v Moje poslední tankování.',
+    UL(['Tachometr opište přesně, nesmyslný stav aplikace hlídá.', 'Když nedotankujete do plna, zaškrtněte to, jinak vyjde špatná spotřeba.', 'Papírovou účtenku i tak odevzdejte.']))],
+  tyre:['Pneumatiky', `<h3>Tlak · kdy</h3><p>Každé 3 týdny, aplikace vám připomene, až bude na řadě.</p>
+    <h3>Tlak · jak</h3><p>Vyberte vozidlo a zapište tlak na každém kole v barech. Měřte za studena, před jízdou nebo po 2 hodinách stání. Nízký tlak dohustěte a zaškrtněte Dohuštěno.</p>
+    <h3>Přezutí · kdy</h3><p>Hned po přezutí v servisu.</p>
+    <h3>Přezutí · jak</h3><p>Klepněte na Zapsat přezutí, vyberte zimní, letní nebo celoroční pneumatiky a datum přezutí.</p>
+    <h3>Co se stane potom</h3><p>Dispečink zapíše měření i přezutí do karty vozidla. Na přezutí na zimní pneumatiky vás aplikace upozorní před 31.10., na letní na jaře.</p>
+    <h3>Pozor</h3><p>Přezutí lze zapsat nejvýš 14 dní zpět, starší nahlaste dispečinku.</p>`],
+  wash:['Mytí vozidla', H('Po každém mytí. Když vozidlo nebylo myté 30 dní, aplikace upozorní.',
+    'Vyberte vozidlo, druh mytí (může jich být víc) a platbu. Vždy vyfoťte celé vozidlo po umytí. Při platbě ze svého zadejte částku a vyfoťte účtenku.',
+    'Dispečink zapíše mytí do karty vozidla. Platbu ze svého vám proplatí.',
+    '<p>U fakturace částku nezadáváte, doplní ji účetní z faktury.</p>')],
+  phb:['Kontakty', `<h3>Jak</h3><p>Klepnutím na dlaždici zavoláte. Nahoře je vedení a provoz, pod tím obě pobočky s vozidly a kolegy. Hledat můžete jménem, vozidlem i pobočkou.</p>
+    <h3>Pozor</h3><p>Čísla se v aplikaci nezobrazují, volá se jen klepnutím.</p>`],
+  acc:['Nehoda', H('Hned po nehodě, až je bezpečno.',
+    'Postupujte podle kroků na obrazovce. Nahoře jsou tlačítka pro tísňová čísla a firmu. Pak nehodu nahlaste: vozidlo, popis, fotky (1 až 10), jestli můžete jet dál a jestli byla přivolána policie. Poloha se přidá sama.',
+    'Dispečink a garážmistr dostanou hned e-mail s fotkami.',
+    '<p>Bez signálu se hlášení uloží v telefonu a odešle se samo.</p>')],
+  gen:['Jak aplikace funguje', `<h3>Bez signálu</h3><p>Docházka, kontrola, tankování, tlak, mytí i nehoda se uloží v telefonu a odešlou se samy, až bude signál. Počet čekajících zápisů najdete v Nastavení.</p>
+    <h3>Tlačítka v hlavičce</h3><p>↻ načte nová data, ✕ začne nový zápis, ‹ Zpět vrátí na úvod, ozubené kolo otevře Nastavení. Nápověda je v každé dlaždici vpravo nahoře.</p>
+    <h3>Štítky u zápisů</h3><p>Čeká na zpracování (dispečink ještě nezapsal), Zapsáno (je v kartě nebo v docházce), Zamítnuto (s důvodem, opravte a pošlete znovu).</p>
+    <h3>Upozornění na úvodu</h3><p>Oranžový řádek nahoře (například Doplňte docházku nebo Potvrďte pracovní výkaz) otevře klepnutím přesně to místo, kde je potřeba něco udělat.</p>
+    <h3>Upozornění k vozidlu</h3><p>Po výběru vozidla se ukáže, co je u něj potřeba řešit: STK, pojištění, výměna oleje, měření tlaku, přezutí nebo mytí. Červeně je to, co už je po termínu. Vozidlo nahlášené jako nezpůsobilé má červený pruh, před jízdou volejte dispečink.</p>
+    <h3>Smazání zápisu</h3><p>Zápis vozidla (kontrola, tankování, tlak, mytí) můžete smazat, dokud ho dispečink nezapsal do karty.</p>
+    <h3>Přihlášení</h3><p>Jméno a PIN od dispečinku. Přihlášení platí 30 dní. Po 5 špatných pokusech se přihlášení na 15 minut zablokuje. Zapomenutý PIN vám dispečink vydá znovu.</p>
+    <h3>Když něco nejde</h3><p>V Nastavení klepněte na Opravit aplikaci. Když to nepomůže, volejte správce aplikace Radka Mangolta (najdete ho v Kontaktech).</p>
+    <h3>Přidání na plochu</h3>${UL(['iPhone: otevřete aplikaci v Safari, klepněte na Sdílet a pak Přidat na plochu.', 'Android: otevřete aplikaci v Chrome, klepněte na ⋮ a pak Přidat na plochu (nebo Instalovat aplikaci).'])}`]
+};
+function helpLock(on){ document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; }
+function helpOpen(k){ const h = HELP[k]; if(!h) return; $('helpTitle').textContent = 'Nápověda · ' + h[0]; $('helpBody').innerHTML = h[1]; $('helpBody').scrollTop = 0; $('help').classList.remove('hidden'); helpLock(true); }
+function helpClose(){ $('help').classList.add('hidden'); helpLock(false); }
+/* V5.88: přivítání – 3 obrazovky, jen jednou (m_welc), znovu z Nastavení */
+const WI = d => `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const WELC = [
+  ['<img src="icon-192.png" alt="" class="wlogo">', 'Vítejte v aplikaci Dopravaplus', 'Docházku, kontrolu vozidla, tankování a další zapisujete přímo z telefonu.'],
+  [WI('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>'), 'Vše jde dispečinku', 'Každý zápis zkontroluje dispečink. Stav uvidíte v seznamu pod formulářem.'],
+  [WI('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17" r=".6" fill="#fff"/>'), 'Pomoc máte vždy po ruce', 'V každé dlaždici je vpravo nahoře Nápověda. Bez signálu se zápisy uloží a odešlou samy.']];
+let welcI = 0;
+function welcShow(){ const w = WELC[welcI]; $('welcBody').innerHTML = `<div class="wic">${w[0]}</div><div class="wt">${w[1]}</div><p>${w[2]}</p>`;
+  $('welcDots').innerHTML = WELC.map((x, i) => `<span class="${i === welcI ? 'on' : ''}"></span>`).join('');
+  $('welcNext').textContent = welcI === WELC.length - 1 ? 'Začít' : 'Další'; $('welcSkip').style.visibility = welcI === WELC.length - 1 ? 'hidden' : ''; }
+function welcStart(){ welcI = 0; welcShow(); $('welc').classList.remove('hidden'); helpLock(true); }
+function welcNext(){ if(welcI < WELC.length - 1){ welcI++; welcShow(); } else welcEnd(); }
+function welcEnd(){ store.set('m_welc', '1'); $('welc').classList.add('hidden'); helpLock(false); }
 /* V5.85: Nastavení – velikost písma (jen v tomto telefonu), účet, aplikace */
 function setFs(v){ if(v) store.set('m_fs', v); else store.del('m_fs'); applyFs(); }
 function applyFs(){ const big = store.get('m_fs') === 'big'; if(big) document.documentElement.setAttribute('data-fs', 'big'); else document.documentElement.removeAttribute('data-fs');
@@ -1177,6 +1277,7 @@ async function login(){
     $('lPin').value = '';
     await loadEntries();
     showApp();
+    if(!store.get('m_welc')) welcStart();   // V5.88: přivítání jen poprvé
   }catch(e){ msg('loginMsg', 'err', e); }
   finally{ $('loginBtn').disabled = false; busy(false); }
 }
@@ -1300,7 +1401,7 @@ function backToMonth(){
 }
 function goHome(){ if(S.view === 'att' && S.fromDay){ resetForm(); msg('formMsg', '', ''); backToMonth(); return; }
   if(location.hash){ try{ history.back(); return; }catch(e){} } showView('home'); }
-window.addEventListener('popstate', () => { if(S.token && S.view && S.view !== 'home') showView('home'); });
+window.addEventListener('popstate', () => { if(!$('help').classList.contains('hidden')) helpClose(); if(S.token && S.view && S.view !== 'home') showView('home'); });
 /* V4.44: při každém otevření aplikace (návrat z pozadí po 1 min a víc) úvodní stránka s ikonami;
    rozepsaný formulář se nezahodí – zůstane otevřený */
 let hiddenAt = 0;
