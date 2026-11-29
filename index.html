@@ -238,6 +238,9 @@ html[data-theme="dark"] .fg>div{background:#1b2638}
 .spn{display:inline-block;width:22px;height:22px;border:3px solid #d0d5dd;border-top-color:var(--blue);border-radius:50%;animation:spn .8s linear infinite;flex:none}
 .spn.sm{width:16px;height:16px;border-width:2.5px}
 .busy .bbox{display:flex;align-items:center;gap:12px}
+#ask>div{padding:20px 18px 16px}#ask>div div{padding:0;background:none;border:0;border-radius:0}   /* V5.83: vnitřní části okna bez vlastního okraje (dřív zbytečně velké mezery) */
+#ask #askText{margin-bottom:16px}#ask #askText.hasSub{margin-bottom:4px}
+#askSub{font-weight:400;font-size:15px;color:var(--muted);text-align:center;margin-bottom:16px;line-height:1.35}
 .loadrow{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px 0;color:var(--muted);font-weight:700}
 /* V3.88: náhled výkazu při načítání (šedé pulzující řádky místo textu) */
 @keyframes skp{0%,100%{opacity:1}50%{opacity:.45}}
@@ -775,13 +778,13 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 
 <div id="upd" class="upd hidden"><div></div></div>
 <div id="busy" class="busy hidden"><div class="bbox"><span class="spn"></span><span id="busyText">Načítám…</span></div></div>
-<div id="ask" class="busy hidden"><div style="width:min(340px,90vw)"><div id="askText" style="margin-bottom:14px;font-weight:700;text-align:center"></div>
+<div id="ask" class="busy hidden"><div style="width:min(340px,90vw)"><div id="askText" style="margin-bottom:14px;font-weight:700;text-align:center"></div><div id="askSub" class="hidden"></div>
   <div class="grid2"><button class="btn sec" id="askNo">Zpět</button><button class="btn" id="askOk" style="background:#b42318">OK</button></div></div></div>
 
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.82';
+const APP_VER = '5.83';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
@@ -1372,7 +1375,7 @@ async function send(){
     }
   }
   const dup = !S.editing && !leave && S.entries.find(x => x.date === date && x.state === 'Ke schválení');
-  if(!(await sendAsk(leave ? `dovolenou ${lf === lt ? ddmm(lf) : ddmm(lf) + '–' + ddmm(lt)}` : `docházku ${ddmm(date)}`))) return;   // V5.80
+  if(!(await sendAsk(leave ? 'dovolenou' : 'docházku', leave ? `${lf === lt ? wdShort(lf) : ddmm(lf) + '–' + ddmm(lt)} · ${lvList().length} ${dayN(lvList().length)}` : `${wdShort(date)} · ${from}–${to} · ${Number($('fPause').value) ? 'pauza ' + pauseTxt($('fPause').value) : 'bez pauzy'}`))) return;   // V5.80
   $('sendBtn').disabled = true; busy(true, 'Odesílám…');
   try{
     var att = leave ? { uid:uid(), type:'Dovolená', dateFrom:lf, dateTo:lt, note:$('fNote').value }
@@ -1450,8 +1453,17 @@ document.addEventListener('click', e => {
   callAsk(a.getAttribute('href'), who);
 });
 /* V5.80: před každým odesláním dispečinku dotaz (Odeslat / Zrušit) */
-function sendAsk(what){ const no = $('askNo'), old = no.textContent; no.textContent = 'Zrušit';   // V5.82: krátce „Odeslat tankování M3?“, Zrušit / Odeslat
-  return ask(`Odeslat ${what}?`, 'Odeslat', true).then(v => { no.textContent = old; return v; }); }
+function sendAsk(what, sub){ const no = $('askNo'), old = no.textContent, t = $('askText'), sb = $('askSub'); no.textContent = 'Zrušit';   // V5.82–5.83: „Odeslat mytí?“ + šedé shrnutí, Zrušit / Odeslat
+  sb.textContent = sub || ''; sb.classList.toggle('hidden', !sub); t.classList.toggle('hasSub', !!sub);
+  return ask(`Odeslat ${what}?`, 'Odeslat', true).then(v => { no.textContent = old; sb.textContent = ''; sb.classList.add('hidden'); t.classList.remove('hasSub'); return v; }); }
+function wdShort(iso){ return ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'][new Date(iso + 'T12:00').getDay()] + ' ' + ddmm(iso); }
+function washShort(k){ return /automat/i.test(k) ? 'Mycí linka' : (/ruční|WAP/i.test(k) ? 'Ruční / WAP' : (/^Interiér/i.test(k) ? 'Kabina' : k)); }
+function tyreSum(){
+  const p = tyrePress(), twin = $('yTwin').checked; if(!p) return 'nevyhodnoceno';
+  let lo = 0, hi = 0;
+  TY.forEach(([id, ax]) => { if(!twin && /I$/.test(id)) return; const rg = presRange(p, ax), v = barNum($(id).value); if(!rg || isNaN(v)) return; if(v < rg[0]) lo++; else if(v > rg[1]) hi++; });
+  return lo ? 'podhuštěno' : (hi ? 'přehuštěno' : 'bez závad');
+}
 /* potvrzení v aplikaci (bez dialogu prohlížeče) */
 function ask(text, okLabel, blue){
   return new Promise(res => {
@@ -1650,7 +1662,7 @@ async function sendConf(disagree){
     if(doFill === true){ const first = M.data.missing.find(x => x >= (M.data.minDate || '')); if(first) openDay(first); return; }
     if(doFill === null) return;
   }
-  if(disagree && !(await sendAsk('připomínku k výkazu'))) return;   // V5.80
+  if(disagree && !(await sendAsk('připomínku k výkazu', monthLabel(M.data.month)))) return;   // V5.80
   if(!disagree && !(await ask(`Potvrzujete, že výkaz za ${monthLabel(M.data.month)} odpovídá skutečnosti?`, 'Potvrzuji', true))) return;
   busy(true, 'Odesílám…');
   try{ M.data = await call('mConfirm', { token:S.token, month:M.data.month, note, disagree }); M.disagree = false; M.note = ''; renderMonth();
@@ -2012,7 +2024,7 @@ async function sendCheck(){
     if(r === null) return;
     if(r === false){ setOk('NE'); $('cYN').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   }
-  if(!(await sendAsk(`kontrolu ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('kontrolu', `${vehicle} · ${defects.length ? defects.length + ' ' + (defects.length === 1 ? 'závada' : (defects.length < 5 ? 'závady' : 'závad')) : 'bez závad'}${V.ok === 'NE' ? ' · nezpůsobilé' : ''}`))) return;   // V5.80
   $('cSend').disabled = true; busy(true, (V.cPhotos.length || Object.values(V.dPhotos).some(a => a.length)) ? 'Odesílám kontrolu a fotky…' : 'Odesílám kontrolu…');
   try{
     var arg = { uid:uid(), at:new Date().toISOString(), vehicle, km, defects, notes, desc, ok:V.ok, confirm:true,
@@ -2068,7 +2080,7 @@ async function sendFuel(){
   const amount = isCash() ? String($('tAmt').value).replace(/\s/g, '').replace(',', '.') : '';
   const arg = { uid:uid(), vehicle, date, km, liters, pay, amount, full:$('tPart').checked ? 'NE' : 'ANO', note:$('tNote').value, adblue:$('tAd').value.trim().replace(',', '.'),
     photo: V.tPhotos[0] ? { b64:V.tPhotos[0] } : null };
-  if(!(await sendAsk(`tankování ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('tankování', `${vehicle} · ${liters.replace('.', ',')} l · ${fmtKm(km)} km${arg.adblue ? ' · AdBlue ' + arg.adblue.replace('.', ',') + ' l' : ''}`))) return;   // V5.80
   $('tSend').disabled = true; busy(true, V.tPhotos.length ? 'Odesílám tankování a účtenku…' : 'Odesílám tankování…');
   try{
     V.data = await call('mVehFuel', Object.assign({ token:S.token }, arg));
@@ -2226,7 +2238,7 @@ async function sendTyre(){
   const val = id => String($(id).value).replace(/\s/g, '').replace(',', '.');
   const arg = { uid:uid(), vehicle, date:$('yDate').value, km, fl:val('yFL'), fr:val('yFR'), rl:val('yRL'), rr:val('yRR'),
     twin, rli: twin ? val('yRLI') : '', rri: twin ? val('yRRI') : '', inflated: $('yInf').checked ? 'ANO' : 'NE', note:$('yNote').value };
-  if(!(await sendAsk(`měření tlaku ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('měření tlaku', `${vehicle} · ${tyreSum()}${arg.inflated === 'ANO' ? ' · dohuštěno' : ''}`))) return;   // V5.80
   $('ySend').disabled = true; busy(true, 'Odesílám měření…');
   try{
     V.data = await call('mVehTyre', Object.assign({ token:S.token }, arg));
@@ -2310,7 +2322,7 @@ async function sendAcc(){
   if(errs.length){ TRIED.acc = true; showErrs('accCard', errs); goFirstErr(errs); return; }
   const vehicle = $('aVeh').value;
   const arg = { uid:uid(), at:new Date().toISOString(), vehicle, desc:$('aDesc').value.trim(), drive:V.drive, police:V.police, lat:V.geo && V.geo.lat, lng:V.geo && V.geo.lng, acc:V.geo && V.geo.acc, photos:V.aPhotos.map(d => ({ b64:d })) };
-  if(!(await sendAsk(`nehodu ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('nehodu', `${vehicle} · ${V.drive === 'NE' ? 'nemůže jet dál' : 'může jet dál'}`))) return;   // V5.80
   $('aSend').disabled = true; busy(true, 'Odesílám nehodu a fotky…');
   try{
     V.data = await call('mVehAccident', Object.assign({ token:S.token }, arg));
@@ -2389,7 +2401,7 @@ async function sendWash(){
   if((Number(amount) || 0) > 2000 && !(await ask(`Částka ${fmtKc(Number(amount))} je neobvykle vysoká. Je správně?`, 'Je správně', true))){ $('wAmt').focus(); return; }
   const arg = { uid:uid(), vehicle, date, kinds:washKindsSel(), pay, amount, place:'', note:$('wNote').value,
     receipt: washOwn() && V.wRPhotos[0] ? { b64:V.wRPhotos[0] } : null, photo: V.wCPhotos[0] ? { b64:V.wCPhotos[0] } : null };
-  if(!(await sendAsk(`mytí ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('mytí', [vehicle, Array.from(new Set(arg.kinds.map(washShort))).join(', '), pay + (amount ? ' ' + fmtKc(Number(amount)) : '')].filter(Boolean).join(' · ')))) return;   // V5.80
   $('wSend').disabled = true; busy(true, 'Odesílám mytí a fotky…');
   try{
     V.data = await call('mVehWash', Object.assign({ token:S.token }, arg));
@@ -2440,7 +2452,7 @@ async function sendSeason(){
   const se = ((V.data && V.data.season) || {})[vehicle];
   if(se && se.s === season && !(await ask(`Vozidlo ${vehicle} už má ${season.toLowerCase()} pneumatiky od ${seasDm(se.d)}. Opravdu zapsat přezutí znovu?`, 'Zapsat znovu', true))) return;
   const arg = { uid:uid(), vehicle, season, date };
-  if(!(await sendAsk(`přezutí ${vehicle}`))) return;   // V5.80
+  if(!(await sendAsk('přezutí', `${vehicle} · ${season.toLowerCase()} pneumatiky · ${seasDm(date)}`))) return;   // V5.80
   $('sSend').disabled = true; busy(true, 'Odesílám přezutí…');
   try{
     V.data = await call('mVehSeason', Object.assign({ token:S.token }, arg));
