@@ -784,7 +784,7 @@ html[data-theme="dark"] .vterms{border-top-color:#45577a;border-right-color:#455
 <script>
 /* V3.14: automatická aktualizace – ikona na ploše (hlavně iPhone) drží starou stránku v mezipaměti.
    Po otevření se stránka zeptá GitHubu na aktuální verzi; když je novější, sama se načte znovu. */
-const APP_VER = '5.83';
+const APP_VER = '5.84';
 document.querySelectorAll('.appVer').forEach(e => e.textContent = APP_VER);   // V3.50: číslo verze vidět na přihlášení
 async function checkUpdate(){
   try{
@@ -1453,9 +1453,9 @@ document.addEventListener('click', e => {
   callAsk(a.getAttribute('href'), who);
 });
 /* V5.80: před každým odesláním dispečinku dotaz (Odeslat / Zrušit) */
-function sendAsk(what, sub){ const no = $('askNo'), old = no.textContent, t = $('askText'), sb = $('askSub'); no.textContent = 'Zrušit';   // V5.82–5.83: „Odeslat mytí?“ + šedé shrnutí, Zrušit / Odeslat
+function sendAsk(what, sub){ const no = $('askNo'), old = no.textContent, t = $('askText'), sb = $('askSub'); no.textContent = 'Zrušit';   // V5.82–5.84: „Odeslat mytí ?“ (úzká mezera před otazníkem) + šedé shrnutí, Zrušit / Odeslat
   sb.textContent = sub || ''; sb.classList.toggle('hidden', !sub); t.classList.toggle('hasSub', !!sub);
-  return ask(`Odeslat ${what}?`, 'Odeslat', true).then(v => { no.textContent = old; sb.textContent = ''; sb.classList.add('hidden'); t.classList.remove('hasSub'); return v; }); }
+  return ask(`Odeslat ${what}\u202f?`, 'Odeslat', true).then(v => { no.textContent = old; sb.textContent = ''; sb.classList.add('hidden'); t.classList.remove('hasSub'); return v; }); }
 function wdShort(iso){ return ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'][new Date(iso + 'T12:00').getDay()] + ' ' + ddmm(iso); }
 function washShort(k){ return /automat/i.test(k) ? 'Mycí linka' : (/ruční|WAP/i.test(k) ? 'Ruční / WAP' : (/^Interiér/i.test(k) ? 'Kabina' : k)); }
 function tyreSum(){
